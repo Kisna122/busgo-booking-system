@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BusGo - Online Bus Ticket Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+  <body class="h-full bg-gray-50">
+    <div id="app" class="h-full overflow-auto">
+      <!-- Navigation -->
+      <nav id="navbar" class="gradient-bg shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+          <div class="flex justify-between items-center">
+            <div
+              class="flex items-center space-x-2 cursor-pointer"
+              onclick="navigateTo('home')">
+              <svg
+                class="w-10 h-10 text-white"
+                fill="currentColor"
+                viewbox="0 0 24 24">
+                <path
+                  d="M4 16c0 1.1.9 2 2 2h1v-2c0-.55.45-1 1-1s1 .45 1 1v2h6v-2c0-.55.45-1 1-1s1 .45 1 1v2h1c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v8zm2-5c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm12 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zM4 6c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2H4z" /></svg
+              ><span id="site-title" class="text-2xl font-bold text-white"
+                >BusGo</span
+              >
+            </div>
+            <div id="nav-links" class="flex items-center space-x-4">
+              <!-- Dynamic navigation based on auth state -->
+            </div>
+          </div>
+        </div>
+      </nav>
+      <!-- Toast Container -->
+      <div id="toast-container"></div>
+      <!-- Home Page -->
+      <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <div class="gradient-bg min-h-96 relative overflow-hidden">
+          <div class="absolute inset-0 opacity-10">
+            <svg
+              class="w-full h-full"
+              viewbox="0 0 100 100"
+              preserveaspectratio="none">
+              <pattern
+                id="grid"
+                width="10"
+                height="10"
+                patternunits="userSpaceOnUse">
+                <path
+                  d="M 10 0 L 0 0 0 10"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="0.5" />
+              </pattern>
+              <rect width="100" height="100" fill="url(#grid)" />
+            </svg>
+          </div>
+          <div class="max-w-7xl mx-auto px-4 py-16 relative z-10">
+            <div class="text-center text-white mb-12">
+              <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                Book Your Bus Tickets Online
+              </h1>
+              <p id="tagline" class="text-xl opacity-90">
+                Safe, Comfortable &amp; Affordable Travel
+              </p>
+            </div>
+            <!-- Search Card -->
+            <div
+              class="glass-card rounded-2xl shadow-2xl p-8 max-w-4xl mx-auto animate-fade-in">
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="space-y-2">
+                  <label class="text-sm font-medium text-gray-600">From</label>
+                  <div class="relative">
+                    <svg
+                      class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg
+                    ><select
+                      id="source-city"
+                      class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition">
+                      <option value="">Select City</option>
+                      <option value="Mumbai">Mumbai</option>
+                      <option value="Delhi">Delhi</option>
+                      <option value="Bangalore">Bangalore</option>
+                      <option value="Chennai">Chennai</option>
+                      <option value="Hyderabad">Hyderabad</option>
+                      <option value="Pune">Pune</option>
+                      <option value="Kolkata">Kolkata</option>
+                      <option value="Ahmedabad">Ahmedabad</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label class="text-sm font-medium text-gray-600">To</label>
+                  <div class="relative">
+                    <svg
+                      class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg
+                    ><select
+                      id="destination-city"
+                      class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition">
+                      <option value="">Select City</option>
+                      <option value="Mumbai">Mumbai</option>
+                      <option value="Delhi">Delhi</option>
+                      <option value="Bangalore">Bangalore</option>
+                      <option value="Chennai">Chennai</option>
+                      <option value="Hyderabad">Hyderabad</option>
+                      <option value="Pune">Pune</option>
+                      <option value="Kolkata">Kolkata</option>
+                      <option value="Ahmedabad">Ahmedabad</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label class="text-sm font-medium text-gray-600"
+                    >Travel Date</label
+                  >
+                  <div class="relative">
+                    <svg
+                      class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg
+                    ><input
+                      type="date"
+                      id="travel-date"
+                      class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition" />
+                  </div>
+                </div>
+                <div class="flex items-end">
+                  <button
+                    onclick="searchBuses()"
+                    class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-6 rounded-xl font-semibold hover:from-orange-600 hover:to-red-600 transition transform hover:scale-105 shadow-lg">
+                    Search Buses
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Features Section -->
+        <div class="max-w-7xl mx-auto px-4 py-16">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">
+            Why Choose BusGo?
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div
+              class="text-center p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition">
+              <div
+                class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  class="w-8 h-8 text-purple-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                Safe Travel
+              </h3>
+              <p class="text-gray-600">
+                Verified operators with safety measures
+              </p>
+            </div>
+            <div
+              class="text-center p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition">
+              <div
+                class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  class="w-8 h-8 text-green-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                Best Prices
+              </h3>
+              <p class="text-gray-600">
+                Affordable fares with no hidden charges
+              </p>
+            </div>
+            <div
+              class="text-center p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition">
+              <div
+                class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  class="w-8 h-8 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                Easy Booking
+              </h3>
+              <p class="text-gray-600">Quick and simple booking process</p>
+            </div>
+            <div
+              class="text-center p-6 rounded-2xl bg-white shadow-lg hover:shadow-xl transition">
+              <div
+                class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  class="w-8 h-8 text-orange-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                24/7 Support
+              </h3>
+              <p class="text-gray-600">Round the clock customer assistance</p>
+            </div>
+          </div>
+        </div>
+        <!-- Popular Routes -->
+        <div class="bg-gray-100 py-16">
+          <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">
+              Popular Routes
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div
+                class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer"
+                onclick="setRoute('Mumbai', 'Pune')">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-semibold text-gray-800">Mumbai → Pune</p>
+                    <p class="text-sm text-gray-500">Starting from ₹300</p>
+                  </div>
+                  <svg
+                    class="w-6 h-6 text-purple-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+              </div>
+              <div
+                class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer"
+                onclick="setRoute('Delhi', 'Jaipur')">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-semibold text-gray-800">Delhi → Jaipur</p>
+                    <p class="text-sm text-gray-500">Starting from ₹450</p>
+                  </div>
+                  <svg
+                    class="w-6 h-6 text-purple-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+              </div>
+              <div
+                class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition cursor-pointer"
+                onclick="setRoute('Bangalore', 'Chennai')">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-semibold text-gray-800">
+                      Bangalore → Chennai
+                    </p>
+                    <p class="text-sm text-gray-500">Starting from ₹500</p>
+                  </div>
+                  <svg
+                    class="w-6 h-6 text-purple-500"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Search Results Page -->
+      <div id="search-results-page" class="page">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+          <!-- Route Summary -->
+          <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <div class="flex flex-wrap justify-between items-center gap-4">
+              <div class="flex items-center space-x-4">
+                <span id="search-source" class="text-xl font-bold text-gray-800"
+                  >Mumbai</span
+                >
+                <svg
+                  class="w-6 h-6 text-purple-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg
+                ><span
+                  id="search-destination"
+                  class="text-xl font-bold text-gray-800"
+                  >Pune</span
+                >
+              </div>
+              <div class="flex items-center space-x-2 text-gray-600">
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg
+                ><span id="search-date" class="font-medium">25 Dec 2024</span>
+              </div>
+              <button
+                onclick="navigateTo('home')"
+                class="text-purple-600 hover:text-purple-800 font-medium">
+                Modify Search
+              </button>
+            </div>
+          </div>
+          <!-- Filter Bar -->
+          <div class="bg-white rounded-xl shadow-lg p-4 mb-6">
+            <div class="flex flex-wrap gap-4 items-center">
+              <span class="font-medium text-gray-700">Filter:</span>
+              <button
+                class="filter-btn px-4 py-2 rounded-full border-2 border-gray-200 hover:border-purple-500 transition"
+                onclick="filterBuses('all')">
+                All
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-full border-2 border-gray-200 hover:border-purple-500 transition"
+                onclick="filterBuses('AC')">
+                AC
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-full border-2 border-gray-200 hover:border-purple-500 transition"
+                onclick="filterBuses('Non-AC')">
+                Non-AC
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-full border-2 border-gray-200 hover:border-purple-500 transition"
+                onclick="filterBuses('Sleeper')">
+                Sleeper
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-full border-2 border-gray-200 hover:border-purple-500 transition"
+                onclick="filterBuses('Seater')">
+                Seater
+              </button>
+            </div>
+          </div>
+          <!-- Bus List -->
+          <div id="bus-list" class="space-y-4">
+            <!-- Bus cards will be rendered here -->
+          </div>
+          <!-- No Results -->
+          <div id="no-results" class="hidden text-center py-16">
+            <svg
+              class="w-24 h-24 text-gray-300 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewbox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h3 class="text-xl font-semibold text-gray-600">No buses found</h3>
+            <p class="text-gray-500 mt-2">Try different dates or routes</p>
+          </div>
+        </div>
+      </div>
+      <!-- Seat Selection Page -->
+      <div id="seat-selection-page" class="page">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Seat Layout -->
+            <div class="lg:col-span-2">
+              <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                  <h2 class="text-xl font-bold text-gray-800">
+                    Select Your Seats
+                  </h2>
+                  <div
+                    id="bus-type-badge"
+                    class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+                    AC Sleeper
+                  </div>
+                </div>
+                <!-- Legend -->
+                <div
+                  class="flex flex-wrap gap-4 mb-6 p-4 bg-gray-50 rounded-lg">
+                  <div class="flex items-center space-x-2">
+                    <div class="seat seat-available w-8 h-8"></div>
+                    <span class="text-sm text-gray-600">Available</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <div class="seat seat-selected w-8 h-8"></div>
+                    <span class="text-sm text-gray-600">Selected</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <div class="seat seat-booked w-8 h-8"></div>
+                    <span class="text-sm text-gray-600">Booked</span>
+                  </div>
+                </div>
+                <!-- Seat Layout Container -->
+                <div class="bg-gray-100 rounded-xl p-6">
+                  <div
+                    class="flex justify-between items-center mb-4 pb-4 border-b-2 border-dashed border-gray-300">
+                    <span class="text-sm font-medium text-gray-500"
+                      >🚌 Front</span
+                    >
+                    <span class="text-sm font-medium text-gray-500"
+                      >Driver</span
+                    >
+                  </div>
+                  <div
+                    id="seat-layout"
+                    class="flex flex-col items-center space-y-4">
+                    <!-- Seats will be rendered here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Booking Summary -->
+            <div class="lg:col-span-1">
+              <div class="bg-white rounded-xl shadow-lg p-6 sticky top-24">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">
+                  Booking Summary
+                </h3>
+                <div class="space-y-4 mb-6">
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Bus</span>
+                    <span
+                      id="summary-bus-name"
+                      class="font-medium text-gray-800"
+                      >-</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Route</span>
+                    <span id="summary-route" class="font-medium text-gray-800"
+                      >-</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Date</span>
+                    <span id="summary-date" class="font-medium text-gray-800"
+                      >-</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Time</span>
+                    <span id="summary-time" class="font-medium text-gray-800"
+                      >-</span
+                    >
+                  </div>
+                  <hr />
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Selected Seats</span>
+                    <span id="summary-seats" class="font-medium text-purple-600"
+                      >None</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-600">Price per Seat</span>
+                    <span
+                      id="summary-price-per-seat"
+                      class="font-medium text-gray-800"
+                      >₹0</span
+                    >
+                  </div>
+                  <hr />
+                  <div class="flex justify-between text-lg">
+                    <span class="font-bold text-gray-800">Total Amount</span>
+                    <span id="summary-total" class="font-bold text-green-600"
+                      >₹0</span
+                    >
+                  </div>
+                </div>
+                <button
+                  id="proceed-btn"
+                  onclick="proceedToPassengerDetails()"
+                  disabled
+                  class="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-3 rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:from-purple-600 hover:to-indigo-700 transition">
+                  Proceed to Book
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Passenger Details Page -->
+      <div id="passenger-details-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+              Passenger Details
+            </h2>
+            <!-- Trip Summary -->
+            <div class="bg-purple-50 rounded-xl p-4 mb-8">
+              <div class="flex flex-wrap justify-between items-center gap-4">
+                <div>
+                  <p id="passenger-route" class="font-semibold text-gray-800">
+                    Mumbai → Pune
+                  </p>
+                  <p id="passenger-date" class="text-sm text-gray-600">
+                    25 Dec 2024 | 10:00 PM
+                  </p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm text-gray-600">
+                    Seats:
+                    <span id="passenger-seats" class="font-medium">-</span>
+                  </p>
+                  <p class="text-lg font-bold text-green-600">
+                    ₹<span id="passenger-total">0</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Form -->
+            <form id="passenger-form" onsubmit="submitBooking(event)">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="passenger-name"
+                    >Full Name *</label
+                  >
+                  <input
+                    type="text"
+                    id="passenger-name"
+                    required
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="Enter your full name" />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="passenger-phone"
+                    >Phone Number *</label
+                  >
+                  <input
+                    type="tel"
+                    id="passenger-phone"
+                    required
+                    pattern="[0-9]{10}"
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="10-digit mobile number" />
+                </div>
+                <div class="md:col-span-2">
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="passenger-email"
+                    >Email Address *</label
+                  >
+                  <input
+                    type="email"
+                    id="passenger-email"
+                    required
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="Enter your email" />
+                </div>
+              </div>
+              <!-- Payment Section -->
+              <div class="mt-8 space-y-6">
+                <div>
+                  <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                    Select Payment Method
+                  </h4>
+                  <!-- Payment Options -->
+                  <div class="space-y-3">
+                    <label
+                      class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-500 transition">
+                      <input
+                        type="radio"
+                        name="payment-method"
+                        value="upi"
+                        checked
+                        class="w-5 h-5 text-purple-600" />
+                      <div class="ml-4 flex-1">
+                        <div class="flex items-center space-x-2">
+                          <span class="font-medium text-gray-800"
+                            >UPI Payment</span
+                          >
+                          <span
+                            class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full"
+                            >Instant</span
+                          >
+                        </div>
+                        <p class="text-sm text-gray-500">
+                          Google Pay, PhonePe, Paytm, etc.
+                        </p>
+                      </div>
+                      <div class="flex space-x-1">
+                        <img
+                          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect fill='%2361259e' width='40' height='40' rx='6'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-family='Arial' font-size='12' font-weight='bold'%3EUPI%3C/text%3E%3C/svg%3E"
+                          alt="UPI"
+                          class="w-10 h-10" /></div
+                    ></label>
+                    <label
+                      class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-500 transition">
+                      <input
+                        type="radio"
+                        name="payment-method"
+                        value="card"
+                        class="w-5 h-5 text-purple-600" />
+                      <div class="ml-4 flex-1">
+                        <span class="font-medium text-gray-800"
+                          >Credit / Debit Card</span
+                        >
+                        <p class="text-sm text-gray-500">
+                          Visa, Mastercard, RuPay
+                        </p>
+                      </div>
+                      <div class="flex space-x-1">
+                        <img
+                          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='25' viewBox='0 0 40 25'%3E%3Crect fill='%231434CB' width='40' height='25' rx='3'/%3E%3Ccircle cx='15' cy='12.5' r='6' fill='%23EB001B'/%3E%3Ccircle cx='25' cy='12.5' r='6' fill='%23F79E1B'/%3E%3C/svg%3E"
+                          alt="Cards"
+                          class="w-10 h-6" /></div
+                    ></label>
+                    <label
+                      class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-500 transition">
+                      <input
+                        type="radio"
+                        name="payment-method"
+                        value="netbanking"
+                        class="w-5 h-5 text-purple-600" />
+                      <div class="ml-4 flex-1">
+                        <span class="font-medium text-gray-800"
+                          >Net Banking</span
+                        >
+                        <p class="text-sm text-gray-500">
+                          All major banks supported
+                        </p>
+                      </div>
+                      <svg
+                        class="w-8 h-8 text-blue-600"
+                        fill="currentColor"
+                        viewbox="0 0 24 24">
+                        <path
+                          d="M12 2L2 8v2h20V8L12 2zM4 14v6h4v-6H4zm6 0v6h4v-6h-4zm6 0v6h4v-6h-4zM2 22h20v2H2v-2z" /></svg
+                    ></label>
+                    <label
+                      class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-500 transition">
+                      <input
+                        type="radio"
+                        name="payment-method"
+                        value="wallet"
+                        class="w-5 h-5 text-purple-600" />
+                      <div class="ml-4 flex-1">
+                        <span class="font-medium text-gray-800">Wallets</span>
+                        <p class="text-sm text-gray-500">
+                          Paytm, PhonePe, Amazon Pay
+                        </p>
+                      </div>
+                      <svg
+                        class="w-8 h-8 text-purple-600"
+                        fill="currentColor"
+                        viewbox="0 0 24 24">
+                        <path
+                          d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" /></svg
+                    ></label>
+                  </div>
+                </div>
+                <!-- Demo Notice -->
+                <div class="p-4 bg-blue-50 border-2 border-blue-200 rounded-xl">
+                  <div class="flex items-start space-x-2">
+                    <svg
+                      class="w-5 h-5 text-blue-600 mt-0.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewbox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                      <p class="font-medium text-blue-800">
+                        Demo Payment Gateway
+                      </p>
+                      <p class="text-sm text-blue-700 mt-1">
+                        This is an academic project. No actual payment will be
+                        processed. Your booking will be confirmed instantly for
+                        demonstration purposes.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                <button
+                  type="button"
+                  onclick="navigateTo('seat-selection')"
+                  class="flex-1 px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-medium hover:bg-gray-50 transition">
+                  ← Back to Seats
+                </button>
+                <button
+                  type="submit"
+                  id="confirm-booking-btn"
+                  class="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-700 transition flex items-center justify-center space-x-2">
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg
+                  ><span
+                    >Proceed to Pay ₹<span id="payment-amount">0</span></span
+                  >
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <!-- Booking Confirmation Page -->
+      <div id="confirmation-page" class="page">
+        <div class="max-w-2xl mx-auto px-4 py-8">
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <!-- Success Header -->
+            <div
+              class="bg-gradient-to-r from-green-500 to-emerald-600 p-8 text-center text-white">
+              <div
+                class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg
+                  class="w-12 h-12 text-green-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h2 class="text-2xl font-bold mb-2">Booking Confirmed!</h2>
+              <p class="opacity-90">Your ticket has been successfully booked</p>
+            </div>
+            <!-- Booking Details -->
+            <div class="p-8">
+              <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                <div class="text-center mb-4">
+                  <p class="text-sm text-gray-500">Booking ID</p>
+                  <p id="booking-id" class="text-2xl font-bold text-purple-600">
+                    BUS-XXXXXX
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex justify-between py-3 border-b">
+                  <span class="text-gray-600">Bus Name</span>
+                  <span id="confirm-bus-name" class="font-medium text-gray-800"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between py-3 border-b">
+                  <span class="text-gray-600">Bus Type</span>
+                  <span id="confirm-bus-type" class="font-medium text-gray-800"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between py-3 border-b">
+                  <span class="text-gray-600">Route</span>
+                  <span id="confirm-route" class="font-medium text-gray-800"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between py-3 border-b">
+                  <span class="text-gray-600">Travel Date</span>
+                  <span id="confirm-date" class="font-medium text-gray-800"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between py-3 border-b">
+                  <span class="text-gray-600">Departure Time</span>
+                  <span id="confirm-time" class="font-medium text-gray-800"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between py-3 border-b">
+                  <span class="text-gray-600">Seat Numbers</span>
+                  <span id="confirm-seats" class="font-medium text-purple-600"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between py-3 border-b">
+                  <span class="text-gray-600">Passenger Name</span>
+                  <span id="confirm-passenger" class="font-medium text-gray-800"
+                    >-</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between py-4 bg-green-50 rounded-lg px-4 -mx-4">
+                  <span class="font-bold text-gray-800">Total Amount Paid</span>
+                  <span
+                    id="confirm-total"
+                    class="font-bold text-green-600 text-xl"
+                    >₹0</span
+                  >
+                </div>
+              </div>
+              <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                <button
+                  onclick="window.print()"
+                  class="flex-1 px-6 py-3 border-2 border-purple-500 text-purple-600 rounded-xl font-medium hover:bg-purple-50 transition flex items-center justify-center space-x-2">
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewbox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg
+                  ><span>Print Ticket</span>
+                </button>
+                <button
+                  onclick="navigateTo('home')"
+                  class="flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-purple-600 hover:to-indigo-700 transition">
+                  Book Another Ticket
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Login Page -->
+      <div id="login-page" class="page">
+        <div class="min-h-96 flex items-center justify-center py-12 px-4">
+          <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+            <div class="text-center mb-8">
+              <h2 class="text-3xl font-bold text-gray-800">Welcome Back</h2>
+              <p class="text-gray-600 mt-2">Login to continue booking</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+              <div class="space-y-6">
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="login-email"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    id="login-email"
+                    required
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="Enter your email" />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="login-password"
+                    >Password</label
+                  >
+                  <input
+                    type="password"
+                    id="login-password"
+                    required
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="Enter your password" />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full mt-8 bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-indigo-700 transition">
+                Login
+              </button>
+            </form>
+            <p class="text-center mt-6 text-gray-600">
+              Don't have an account?
+              <button
+                onclick="navigateTo('signup')"
+                class="text-purple-600 font-medium hover:text-purple-800">
+                Sign Up
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Signup Page -->
+      <div id="signup-page" class="page">
+        <div class="min-h-96 flex items-center justify-center py-12 px-4">
+          <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+            <div class="text-center mb-8">
+              <h2 class="text-3xl font-bold text-gray-800">Create Account</h2>
+              <p class="text-gray-600 mt-2">Join us for easy bus bookings</p>
+            </div>
+            <form id="signup-form" onsubmit="handleSignup(event)">
+              <div class="space-y-4">
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="signup-name"
+                    >Full Name</label
+                  >
+                  <input
+                    type="text"
+                    id="signup-name"
+                    required
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="Enter your name" />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="signup-email"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    id="signup-email"
+                    required
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="Enter your email" />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="signup-phone"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    id="signup-phone"
+                    required
+                    pattern="[0-9]{10}"
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="10-digit mobile number" />
+                </div>
+                <div>
+                  <label
+                    class="block text-sm font-medium text-gray-700 mb-2"
+                    for="signup-password"
+                    >Password</label
+                  >
+                  <input
+                    type="password"
+                    id="signup-password"
+                    required
+                    minlength="6"
+                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition"
+                    placeholder="Create a password" />
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full mt-8 bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-indigo-700 transition">
+                Create Account
+              </button>
+            </form>
+            <p class="text-center mt-6 text-gray-600">
+              Already have an account?
+              <button
+                onclick="navigateTo('login')"
+                class="text-purple-600 font-medium hover:text-purple-800">
+                Login
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- My Bookings Page -->
+      <div id="my-bookings-page" class="page">
+        <div class="max-w-4xl mx-auto px-4 py-8">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">My Bookings</h2>
+          <div id="bookings-list" class="space-y-4">
+            <!-- Bookings will be rendered here -->
+          </div>
+          <div id="no-bookings" class="hidden text-center py-16">
+            <svg
+              class="w-24 h-24 text-gray-300 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewbox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <h3 class="text-xl font-semibold text-gray-600">No bookings yet</h3>
+            <p class="text-gray-500 mt-2">
+              Start your journey by booking a bus ticket
+            </p>
+            <button
+              onclick="navigateTo('home')"
+              class="mt-4 px-6 py-2 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition">
+              Book Now
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Admin Panel -->
+      <div id="admin-page" class="page">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+          <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-gray-800">Admin Dashboard</h2>
+            <button
+              onclick="navigateTo('home')"
+              class="text-purple-600 hover:text-purple-800 font-medium">
+              ← Back to Home
+            </button>
+          </div>
+          <!-- Admin Tabs -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="flex border-b">
+              <button
+                onclick="showAdminTab('buses')"
+                class="admin-tab flex-1 py-4 px-6 font-medium text-gray-600 hover:text-purple-600 border-b-2 border-transparent hover:border-purple-500 transition"
+                data-tab="buses">
+                Manage Buses
+              </button>
+              <button
+                onclick="showAdminTab('routes')"
+                class="admin-tab flex-1 py-4 px-6 font-medium text-gray-600 hover:text-purple-600 border-b-2 border-transparent hover:border-purple-500 transition"
+                data-tab="routes">
+                Manage Routes
+              </button>
+              <button
+                onclick="showAdminTab('bookings')"
+                class="admin-tab flex-1 py-4 px-6 font-medium text-gray-600 hover:text-purple-600 border-b-2 border-transparent hover:border-purple-500 transition"
+                data-tab="bookings">
+                View Bookings
+              </button>
+            </div>
+            <!-- Buses Tab -->
+            <div id="admin-buses" class="admin-content p-6">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Buses</h3>
+                <button
+                  onclick="showAddBusModal()"
+                  class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                  + Add Bus
+                </button>
+              </div>
+              <div id="admin-buses-list" class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Bus ID
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Bus Name
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Type
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Total Seats
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Status
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="buses-table-body">
+                    <!-- Bus rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- Routes Tab -->
+            <div id="admin-routes" class="admin-content p-6 hidden">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Routes</h3>
+                <button
+                  onclick="showAddRouteModal()"
+                  class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+                  + Add Route
+                </button>
+              </div>
+              <div id="admin-routes-list" class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Route ID
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Source
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Destination
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Bus
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Date
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Time
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Price
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Seats
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Bookings
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="routes-table-body">
+                    <!-- Route rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!-- Bookings Tab -->
+            <div id="admin-bookings" class="admin-content p-6 hidden">
+              <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-4">All Bookings</h3>
+                <!-- Booking Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                  <div
+                    class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-4 text-white">
+                    <p class="text-sm opacity-90">Total Bookings</p>
+                    <p id="stat-total-bookings" class="text-3xl font-bold">0</p>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-4 text-white">
+                    <p class="text-sm opacity-90">Total Revenue</p>
+                    <p id="stat-total-revenue" class="text-3xl font-bold">₹0</p>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-4 text-white">
+                    <p class="text-sm opacity-90">Active Routes</p>
+                    <p id="stat-active-routes" class="text-3xl font-bold">0</p>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-4 text-white">
+                    <p class="text-sm opacity-90">Total Buses</p>
+                    <p id="stat-total-buses" class="text-3xl font-bold">0</p>
+                  </div>
+                </div>
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-4 mb-4">
+                  <select
+                    id="booking-filter-status"
+                    onchange="filterBookings()"
+                    class="px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none">
+                    <option value="all">All Bookings</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="booking-search"
+                    oninput="filterBookings()"
+                    placeholder="Search by ID or passenger name"
+                    class="flex-1 px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none" />
+                </div>
+              </div>
+              <div id="admin-bookings-list" class="overflow-x-auto">
+                <table class="w-full">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Booking ID
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Passenger
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Contact
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Bus
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Route
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Travel Date
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Seats
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Amount
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Status
+                      </th>
+                      <th
+                        class="px-4 py-3 text-left text-sm font-medium text-gray-600">
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-bookings-table-body">
+                    <!-- Booking rows -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Add Bus Modal -->
+      <div
+        id="add-bus-modal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+          <h3 class="text-xl font-bold text-gray-800 mb-6">Add New Bus</h3>
+          <form id="add-bus-form" onsubmit="addBus(event)">
+            <div class="space-y-4">
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="bus-name"
+                  >Bus Name</label
+                >
+                <input
+                  type="text"
+                  id="bus-name"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none"
+                  placeholder="e.g., VRL Travels" />
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="bus-type"
+                  >Bus Type</label
+                >
+                <select
+                  id="bus-type"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none">
+                  <option value="">Select Type</option>
+                  <option value="AC Seater">AC Seater</option>
+                  <option value="AC Sleeper">AC Sleeper</option>
+                  <option value="Non-AC Seater">Non-AC Seater</option>
+                  <option value="Non-AC Sleeper">Non-AC Sleeper</option>
+                  <option value="Volvo AC">Volvo AC</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="total-seats"
+                  >Total Seats</label
+                >
+                <input
+                  type="number"
+                  id="total-seats"
+                  required
+                  min="10"
+                  max="50"
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none"
+                  placeholder="e.g., 40" />
+              </div>
+            </div>
+            <div class="flex gap-4 mt-6">
+              <button
+                type="button"
+                onclick="closeModal('add-bus-modal')"
+                class="flex-1 px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50">
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="flex-1 bg-purple-600 text-white py-3 rounded-xl hover:bg-purple-700">
+                Add Bus
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- Add Route Modal -->
+      <div
+        id="add-route-modal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div
+          class="bg-white rounded-xl p-8 max-w-md w-full mx-4 max-h-screen overflow-y-auto">
+          <h3 class="text-xl font-bold text-gray-800 mb-6">Add New Route</h3>
+          <form id="add-route-form" onsubmit="addRoute(event)">
+            <div class="space-y-4">
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="route-source"
+                  >Source City</label
+                >
+                <select
+                  id="route-source"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none">
+                  <option value="">Select City</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Bangalore">Bangalore</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Pune">Pune</option>
+                  <option value="Kolkata">Kolkata</option>
+                  <option value="Ahmedabad">Ahmedabad</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="route-destination"
+                  >Destination City</label
+                >
+                <select
+                  id="route-destination"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none">
+                  <option value="">Select City</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Bangalore">Bangalore</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Pune">Pune</option>
+                  <option value="Kolkata">Kolkata</option>
+                  <option value="Ahmedabad">Ahmedabad</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="route-bus"
+                  >Select Bus</label
+                >
+                <select
+                  id="route-bus"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none">
+                  <option value="">Select Bus</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="route-date"
+                  >Travel Date</label
+                >
+                <input
+                  type="date"
+                  id="route-date"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none" />
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="departure-time"
+                  >Departure Time</label
+                >
+                <input
+                  type="time"
+                  id="departure-time"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none" />
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="arrival-time"
+                  >Arrival Time</label
+                >
+                <input
+                  type="time"
+                  id="arrival-time"
+                  required
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none" />
+              </div>
+              <div>
+                <label
+                  class="block text-sm font-medium text-gray-700 mb-2"
+                  for="route-price"
+                  >Ticket Price (₹)</label
+                >
+                <input
+                  type="number"
+                  id="route-price"
+                  required
+                  min="100"
+                  class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none"
+                  placeholder="e.g., 500" />
+              </div>
+            </div>
+            <div class="flex gap-4 mt-6">
+              <button
+                type="button"
+                onclick="closeModal('add-route-modal')"
+                class="flex-1 px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50">
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="flex-1 bg-purple-600 text-white py-3 rounded-xl hover:bg-purple-700">
+                Add Route
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- Footer -->
+      <footer class="bg-gray-800 text-white py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <h4 class="text-lg font-bold mb-4">BusGo</h4>
+              <p class="text-gray-400 text-sm">
+                Your trusted partner for safe and comfortable bus travel across
+                India.
+              </p>
+            </div>
+            <div>
+              <h4 class="font-semibold mb-4">Quick Links</h4>
+              <ul class="space-y-2 text-gray-400 text-sm">
+                <li>
+                  <a href="#" class="hover:text-white transition">About Us</a>
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition">Contact</a>
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition">FAQs</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-semibold mb-4">Support</h4>
+              <ul class="space-y-2 text-gray-400 text-sm">
+                <li>
+                  <a href="#" class="hover:text-white transition"
+                    >Terms &amp; Conditions</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition"
+                    >Privacy Policy</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-white transition"
+                    >Refund Policy</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-semibold mb-4">Contact</h4>
+              <ul class="space-y-2 text-gray-400 text-sm">
+                <li>📧 support@busgo.com</li>
+                <li>📞 1800-123-4567</li>
+                <li>🏢 Mumbai, India</li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400 text-sm">
+            <p>
+              © 2024 BusGo - Online Bus Ticket Booking System. Academic Project.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
