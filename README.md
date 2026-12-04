@@ -59,4 +59,4 @@ DOM manipulation, event handling, forms, dynamic seat layouts, local data persis
 
 ## Upload status
 
-JavaScript upload pending; the application is not yet runnable from this repository.
+All source files are included. JavaScript syntax has been checked; interactive browser testing is pending.
