@@ -2,6 +2,11 @@
 
 BusGo is an academic frontend simulation of an online bus reservation platform. It demonstrates the journey from finding a bus to selecting seats, entering passenger details and generating a booking confirmation.
 
+
+## Visual demonstration
+
+Recommended screenshots: bus search results, seat selection, and a simulated booking confirmation. Use fictional passenger details. Actual application screenshots are not yet included.
+
 ## Features
 
 - Search buses by source, destination and travel date.
