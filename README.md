@@ -3,9 +3,29 @@
 BusGo is an academic frontend simulation of an online bus reservation platform. It demonstrates the journey from finding a bus to selecting seats, entering passenger details and generating a booking confirmation.
 
 
-## Visual demonstration
+## Screenshots
 
-Recommended screenshots: bus search results, seat selection, and a simulated booking confirmation. Use fictional passenger details. Actual application screenshots are not yet included.
+### Homepage
+
+![BusGo homepage](screenshots/homepage.webp)
+
+### Passenger booking experience
+
+| Login | Interactive seat selection |
+| --- | --- |
+| ![Login form](screenshots/login.webp) | ![Seat selection and fare summary](screenshots/seat-selection.webp) |
+| **Passenger details and simulated payment** | **Booking confirmation** |
+| ![Passenger details and demo payment](screenshots/passenger-payment.webp) | ![Booking confirmation](screenshots/booking-confirmation.webp) |
+
+### Administration
+
+| Manage buses | Create routes |
+| --- | --- |
+| ![Bus management dashboard](screenshots/admin-buses.webp) | ![Route creation form](screenshots/admin-routes.webp) |
+
+![Booking administration dashboard](screenshots/admin-bookings.webp)
+
+Screenshots show an educational booking simulation; displayed fares, payments and bookings are demo data. Contact details are masked for privacy.
 
 ## Features
 
@@ -50,6 +70,7 @@ busgo-booking-system/
 ├── index.html
 ├── style.css
 ├── script.js
+├── screenshots/          # Application screenshots
 ├── .gitignore
 └── README.md
 ```
